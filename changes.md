@@ -1,3 +1,7 @@
+## 2.7.6
+
+- port to 26.4
+
 ## 2.7.5
 
 - add Brazilian Portuguese (pt_br) translations, thanks to Arbono1!
