@@ -18,6 +18,7 @@ package dev.hephaestus.atmosfera.mixin;
 
 import dev.hephaestus.atmosfera.Atmosfera;
 import dev.hephaestus.atmosfera.AtmosferaConfig;
+import dev.hephaestus.atmosfera.util.duck.Identifiable;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -25,17 +26,19 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(WeighedSoundEvents.class)
-public class WeightedSoundSetMixin {
+public class WeighedSoundEventsMixin implements Identifiable {
     @Unique
     private Identifier id;
 
-    @Inject(method = "<init>", at = @At("RETURN"))
-    public void atmosfera$captureIdentifier(Identifier id, String subtitle, CallbackInfo ci) {
+    @Override public void atmosfera$setId(Identifier id) {
         this.id = id;
+    }
+
+    @Override public Identifier atmosfera$getId() {
+        return id;
     }
 
     @Inject(method = "getSubtitle", at = @At("HEAD"), cancellable = true)

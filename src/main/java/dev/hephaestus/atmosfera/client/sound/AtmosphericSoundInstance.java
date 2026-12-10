@@ -22,7 +22,6 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 
 public class AtmosphericSoundInstance extends AbstractTickableSoundInstance {
 	private final AtmosphericSound definition;
@@ -60,7 +59,7 @@ public class AtmosphericSoundInstance extends AbstractTickableSoundInstance {
 			}
 
 			this.volumeTransitionTimer = Math.min(this.volumeTransitionTimer, 60); // 80 does not get fully completed.
-			this.volume = Mth.clamp(this.volumeTransitionTimer / 60.0F, 0.0F, 1.0F);
+			this.volume = Math.clamp(this.volumeTransitionTimer / 60.0F, 0.0F, 1.0F);
 
 			Atmosfera.debug("id: {} - volume: {} - this.volume: {} - volumeTransitionTimer: " + this.definition.id(), volume, this.volume, this.volumeTransitionTimer);
 		} else {

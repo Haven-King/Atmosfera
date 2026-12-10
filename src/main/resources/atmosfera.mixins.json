@@ -8,9 +8,10 @@
 		"MinecraftClientMixin",
 		"MixinClientWorld",
 		"SoundManagerAccessor",
+		"SoundManagerMixin",
 		"SoundSystemAccessor",
 		"SoundSystemMixin",
-		"WeightedSoundSetMixin"
+		"WeighedSoundEventsMixin"
 	],
 	"plugin": "dev.hephaestus.atmosfera.AtmosferaMixinPlugin",
 	"injectors": {
